@@ -1,0 +1,143 @@
+.app-shell {
+    background: transparent;
+    color: #172033;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.04) 50%, transparent 50%),
+        #1a1114;
+    background-size: 100% 4px;
+    border-right: 4px solid #f5b33d;
+    color: white;
+}
+
+.workspace {
+    min-width: 0;
+}
+
+.topbar {
+    align-items: center;
+    background: #fff0c2;
+    border-bottom: 4px solid #3a2417;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    min-height: 4.5rem;
+    padding: 0.85rem 1.1rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.auth-topbar {
+    justify-content: flex-start;
+}
+
+.topbar strong,
+.eyebrow {
+    display: block;
+}
+
+.eyebrow {
+    color: #087568;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.topbar-actions {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.search-box {
+    align-items: center;
+    background: #fff8d6;
+    border: 3px solid #3a2417;
+    border-radius: 0;
+    display: flex;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0 0.7rem;
+    width: min(36vw, 26rem);
+}
+
+.search-box input {
+    background: transparent;
+    border: 0;
+    color: #172033;
+    min-width: 0;
+    outline: 0;
+    width: 100%;
+}
+
+.profile-chip {
+    align-items: center;
+    background: #f0b84f;
+    border: 3px solid #3a2417;
+    border-radius: 0;
+    color: #20140a;
+    display: inline-flex;
+    font-weight: 900;
+    height: 2.5rem;
+    justify-content: center;
+    text-decoration: none;
+    width: 2.5rem;
+}
+
+.content {
+    padding: 1.25rem;
+}
+
+#blazor-error-ui {
+    background: #fff0c2;
+    border-top: 4px solid #3a2417;
+    bottom: 0;
+    box-shadow: none;
+    display: none;
+    left: 0;
+    padding: 0.75rem 1rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+@media (max-width: 759.98px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar-actions,
+    .search-box {
+        width: 100%;
+    }
+}
+
+@media (min-width: 760px) {
+    .app-shell {
+        display: grid;
+        grid-template-columns: 17rem minmax(0, 1fr);
+    }
+
+    .sidebar {
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .content {
+        padding: 1.5rem 1.75rem 2rem;
+    }
+}

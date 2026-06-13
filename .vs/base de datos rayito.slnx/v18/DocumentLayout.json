@@ -1,0 +1,428 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\murie\\OneDrive\\Escritorio\\Cosas de julio (no entrar o me enojo)\\rayito set collection\\ApplicationDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\Migrations\\20260610000747_InicializacionBaseDatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:base de datos rayito\\Migrations\\20260610000747_InicializacionBaseDatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\colecciontag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\colecciontag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\mensajegrupo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\mensajegrupo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\invitaciongrupo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\invitaciongrupo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\miembrogrupo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\miembrogrupo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\grupochat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\grupochat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\likecoleccion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\likecoleccion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\coleccion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\coleccion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\notificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\notificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\bloqueousuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\bloqueousuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\seguidorusuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\seguidorusuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\catalogoestado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\catalogoestado.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\catalogonumpiezas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\catalogonumpiezas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\catalogoedicion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\catalogoedicion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\catalogomarca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\catalogomarca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\catalogotipo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\catalogotipo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\catalogoorigen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\catalogoorigen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|c:\\users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\catalogodificultad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{10DAFCA9-E851-9277-7066-9AB43559F5C5}|base de datos rayito\\base de datos rayito.csproj|solutionrelative:base de datos rayito\\models\\catalogodificultad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:4:0:{dcc4ea97-1c0c-482b-b205-e541c0df9728}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{dcc4ea97-1c0c-482b-b205-e541c0df9728}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20260610000747_InicializacionBaseDatos.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\Migrations\\20260610000747_InicializacionBaseDatos.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\Migrations\\20260610000747_InicializacionBaseDatos.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\Migrations\\20260610000747_InicializacionBaseDatos.cs",
+              "RelativeToolTip": "base de datos rayito\\Migrations\\20260610000747_InicializacionBaseDatos.cs",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-10T00:07:47.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\appsettings.json",
+              "RelativeDocumentMoniker": "base de datos rayito\\appsettings.json",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\appsettings.json",
+              "RelativeToolTip": "base de datos rayito\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-09T02:02:26.899Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\Program.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\Program.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\Program.cs",
+              "RelativeToolTip": "base de datos rayito\\Program.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAAgAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T02:13:08.138Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\OneDrive\\Escritorio\\Cosas de julio (no entrar o me enojo)\\rayito set collection\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\OneDrive\\Escritorio\\Cosas de julio (no entrar o me enojo)\\rayito set collection\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\murie\\OneDrive\\Escritorio\\Cosas de julio (no entrar o me enojo)\\rayito set collection\\ApplicationDbContext.cs",
+              "RelativeToolTip": "..\\..\\..\\OneDrive\\Escritorio\\Cosas de julio (no entrar o me enojo)\\rayito set collection\\ApplicationDbContext.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T01:55:10.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "base de datos rayito\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:29:34.724Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MensajeGrupo.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\MensajeGrupo.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\MensajeGrupo.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\MensajeGrupo.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\MensajeGrupo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:57:24.849Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "InvitacionGrupo.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\InvitacionGrupo.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\InvitacionGrupo.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\InvitacionGrupo.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\InvitacionGrupo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:56:46.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Producto.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Producto.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\Producto.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Producto.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\Producto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:23:29.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Tag.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Tag.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\Tag.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Tag.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\Tag.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:58:02.146Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ColeccionTag.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\ColeccionTag.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\ColeccionTag.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\ColeccionTag.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\ColeccionTag.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:58:40.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MiembroGrupo.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\MiembroGrupo.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\MiembroGrupo.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\MiembroGrupo.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\MiembroGrupo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:55:56.81Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "GrupoChat.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\GrupoChat.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\GrupoChat.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\GrupoChat.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\GrupoChat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:55:00.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LikeColeccion.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\LikeColeccion.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\LikeColeccion.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\LikeColeccion.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\LikeColeccion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:53:52.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Coleccion.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Coleccion.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\Coleccion.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Coleccion.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\Coleccion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:52:34.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Notificacion.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Notificacion.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\Notificacion.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Notificacion.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\Notificacion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:51:33.656Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "BloqueoUsuario.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\BloqueoUsuario.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\BloqueoUsuario.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\BloqueoUsuario.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\BloqueoUsuario.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:50:54.94Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SeguidorUsuario.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\SeguidorUsuario.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\SeguidorUsuario.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\SeguidorUsuario.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\SeguidorUsuario.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:49:40.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "CatalogoEstado.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoEstado.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\CatalogoEstado.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoEstado.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\CatalogoEstado.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:38:35.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Usuario.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\Usuario.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\Usuario.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\Usuario.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAQwCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:47:18.539Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CatalogoNumPiezas.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoNumPiezas.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\CatalogoNumPiezas.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoNumPiezas.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\CatalogoNumPiezas.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:11:22.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "CatalogoEdicion.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoEdicion.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\CatalogoEdicion.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoEdicion.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\CatalogoEdicion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:10:36.624Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CatalogoMarca.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoMarca.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\CatalogoMarca.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoMarca.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\CatalogoMarca.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:08:17.647Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CatalogoTipo.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoTipo.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\CatalogoTipo.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoTipo.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\CatalogoTipo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:09:14.012Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "CatalogoOrigen.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoOrigen.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\CatalogoOrigen.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoOrigen.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\CatalogoOrigen.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:08:49.888Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CatalogoDificultad.cs",
+              "DocumentMoniker": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoDificultad.cs",
+              "RelativeDocumentMoniker": "base de datos rayito\\models\\CatalogoDificultad.cs",
+              "ToolTip": "C:\\Users\\murie\\source\\repos\\base de datos rayito\\base de datos rayito\\models\\CatalogoDificultad.cs",
+              "RelativeToolTip": "base de datos rayito\\models\\CatalogoDificultad.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-08T06:11:42.634Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

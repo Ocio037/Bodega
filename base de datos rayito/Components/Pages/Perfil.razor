@@ -1,0 +1,112 @@
+@page "/perfil"
+@rendermode InteractiveServer
+@inject RayitoAppService Rayito
+
+<PageTitle>Perfil - Rayito</PageTitle>
+
+@if (Data is null)
+{
+    <p class="loading-text">Cargando perfil...</p>
+}
+else
+{
+    <section class="profile-header bodega-profile-band">
+        <div class="profile-avatar bodega-profile-card">@GetInitials(Data.User.Name)</div>
+        <div>
+            <span class="section-kicker">Perfil</span>
+            <h1>@Data.User.Name</h1>
+            <p>@Data.User.Code · @Data.Email</p>
+            <p class="lead-text">@Data.Description</p>
+        </div>
+        <img class="bodega-rayito" src="/Art/Img/Perfil/libreta.png" alt="Libreta de perfil" />
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(Message))
+    {
+        <div class="message @(MessageOk ? "ok" : "bad")">@Message</div>
+    }
+
+    <section class="metric-grid">
+        <article class="metric-card"><span>Anios coleccionista</span><strong>@Data.User.Years</strong><small>experiencia declarada</small></article>
+        <article class="metric-card"><span>Colecciones</span><strong>@Data.Collections</strong><small>catalogos creados</small></article>
+        <article class="metric-card"><span>Productos</span><strong>@Data.Products</strong><small>objetos registrados</small></article>
+        <article class="metric-card"><span>Likes</span><strong>@Data.Likes</strong><small>recibidos</small></article>
+        <article class="metric-card"><span>Seguidores</span><strong>@Data.Followers</strong><small>personas</small></article>
+        <article class="metric-card"><span>Siguiendo</span><strong>@Data.Following</strong><small>coleccionistas</small></article>
+    </section>
+
+    <section class="form-grid">
+        <article class="panel span-2">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Editar perfil</span>
+                    <h2>Datos visibles en la cuenta</h2>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <label>Nombre</label>
+                    <input class="field" maxlength="150" @bind="Data.Edit.Nombre" />
+                </div>
+                <div>
+                    <label>Anios coleccionista</label>
+                    <input class="field" type="number" min="0" @bind="Data.Edit.Anios_Coleccionista" />
+                </div>
+            </div>
+
+            <label>Foto de perfil</label>
+            <input class="field" @bind="Data.Edit.Foto_Perfil" placeholder="URL o nombre de archivo" />
+
+            <label>Descripcion</label>
+            <textarea class="field" maxlength="500" @bind="Data.Edit.Descripcion_Perfil"></textarea>
+
+            <button class="btn-rayito primary" @onclick="Save">Guardar cambios</button>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Multimedia</span>
+                    <h2>Contenido visible</h2>
+                </div>
+            </div>
+
+            <div class="media-preview">
+                <div class="profile-avatar large">@GetInitials(Data.Edit.Nombre)</div>
+                <strong>@Data.Edit.Nombre</strong>
+                <span>@(string.IsNullOrWhiteSpace(Data.Edit.Foto_Perfil) ? "Sin foto cargada" : Data.Edit.Foto_Perfil)</span>
+            </div>
+        </article>
+    </section>
+}
+
+@code {
+    private ProfilePageData? Data;
+    private string Message = string.Empty;
+    private bool MessageOk;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Data = await Rayito.GetProfileAsync();
+    }
+
+    private async Task Save()
+    {
+        if (Data is null)
+        {
+            return;
+        }
+
+        var result = await Rayito.UpdateProfileAsync(Data.Edit);
+        Message = result.Message;
+        MessageOk = result.Success;
+        Data = await Rayito.GetProfileAsync();
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Concat(parts.Take(2).Select(part => part[0])).ToUpperInvariant();
+    }
+}

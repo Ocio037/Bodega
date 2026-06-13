@@ -1,0 +1,139 @@
+@page "/busqueda"
+@rendermode InteractiveServer
+@inject RayitoAppService Rayito
+
+<PageTitle>Busqueda - Rayito</PageTitle>
+
+<section class="page-heading bodega-search-heading">
+    <span class="section-kicker">Busqueda por tags</span>
+    <h1>Encuentra colecciones y usuarios</h1>
+    <p>Busca catalogos de otros coleccionistas usando tags, nombres de coleccion, codigos de usuario o nombres publicos.</p>
+    <img class="bodega-search-icon" src="/Art/Img/Busqueda.png" alt="Busqueda" />
+</section>
+
+<section class="toolbar-panel">
+    <div class="search-box wide">
+        <span>⌕</span>
+        <input @bind="Query" @bind:event="oninput" placeholder="figuras, autos, RAYITO01..." />
+    </div>
+    <button class="btn-rayito primary" @onclick="Search">Buscar</button>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Message))
+{
+    <div class="message @(MessageOk ? "ok" : "bad")">@Message</div>
+}
+
+@if (Data is null)
+{
+    <p class="loading-text">Preparando busqueda...</p>
+}
+else
+{
+    <section class="dashboard-grid">
+        <article class="panel span-2">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Catalogos</span>
+                    <h2>Resultados de colecciones</h2>
+                </div>
+                <strong>@Data.Collections.Count</strong>
+            </div>
+
+            <div class="result-grid">
+                @foreach (var collection in Data.Collections)
+                {
+                    <div class="result-card">
+                        <div>
+                            <strong>@collection.Name</strong>
+                            <span>por @collection.Owner</span>
+                        </div>
+                        <p>@collection.ProductCount productos · @collection.Likes likes</p>
+                        <small>@(string.IsNullOrWhiteSpace(collection.Tags) ? "sin tags" : collection.Tags)</small>
+                        <button class="btn-rayito small @(collection.LikedByMe ? "active" : "")" disabled="@collection.IsOwn" @onclick="() => ToggleLike(collection.Id)">
+                            @(collection.IsOwn ? "Tu coleccion" : collection.LikedByMe ? "Quitar like" : "Dar like")
+                        </button>
+                    </div>
+                }
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Personas</span>
+                    <h2>Usuarios encontrados</h2>
+                </div>
+                <strong>@Data.Users.Count</strong>
+            </div>
+
+            <div class="stack-list">
+                @foreach (var user in Data.Users)
+                {
+                    <div class="user-row">
+                        <div class="avatar">@GetInitials(user.Name)</div>
+                        <div>
+                            <strong>@user.Name</strong>
+                            <span>@user.Code</span>
+                        </div>
+                        <div class="row-actions">
+                            <button class="btn-rayito small @(user.IsFollowing ? "active" : "")" disabled="@user.IsBlocked" @onclick="() => ToggleFollow(user.Id)">
+                                @(user.IsFollowing ? "Siguiendo" : "Seguir")
+                            </button>
+                            <button class="btn-rayito small danger" @onclick="() => ToggleBlock(user.Id)">
+                                @(user.IsBlocked ? "Desbloquear" : "Bloquear")
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </article>
+    </section>
+}
+
+@code {
+    private SearchPageData? Data;
+    private string Query = string.Empty;
+    private string Message = string.Empty;
+    private bool MessageOk;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Search();
+    }
+
+    private async Task Search()
+    {
+        Data = await Rayito.SearchAsync(Query);
+    }
+
+    private async Task ToggleLike(int collectionId)
+    {
+        var result = await Rayito.ToggleLikeAsync(collectionId);
+        Message = result.Message;
+        MessageOk = result.Success;
+        await Search();
+    }
+
+    private async Task ToggleFollow(int userId)
+    {
+        var result = await Rayito.ToggleFollowAsync(userId);
+        Message = result.Message;
+        MessageOk = result.Success;
+        await Search();
+    }
+
+    private async Task ToggleBlock(int userId)
+    {
+        var result = await Rayito.ToggleBlockAsync(userId);
+        Message = result.Message;
+        MessageOk = result.Success;
+        await Search();
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Concat(parts.Take(2).Select(part => part[0])).ToUpperInvariant();
+    }
+}

@@ -1,0 +1,234 @@
+@page "/sociedad"
+@rendermode InteractiveServer
+@inject RayitoAppService Rayito
+
+<PageTitle>Sociedad - Rayito</PageTitle>
+
+<section class="page-heading bodega-social-band">
+    <span class="section-kicker">Sociedad</span>
+    <h1>Seguidores, grupos, invitaciones y mensajes</h1>
+    <p>Crea hasta 3 grupos, unete hasta a 5, controla invitaciones y conversa con otros coleccionistas.</p>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Message))
+{
+    <div class="message @(MessageOk ? "ok" : "bad")">@Message</div>
+}
+
+@if (Data is null)
+{
+    <p class="loading-text">Cargando sociedad...</p>
+}
+else
+{
+    <section class="form-grid">
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Crear grupo</span>
+                    <h2>Nuevo chat</h2>
+                </div>
+                <strong>@Data.Groups.Count(g => g.IsOwner)/3</strong>
+            </div>
+
+            <label>Nombre del grupo</label>
+            <input class="field" maxlength="150" @bind="Data.NewGroup.Nombre_Grupo" placeholder="Coleccionistas de peluches" />
+
+            <label>Foto o portada</label>
+            <input class="field" @bind="Data.NewGroup.Foto_Grupo" placeholder="URL o nombre de archivo" />
+
+            <button class="btn-rayito primary full" @onclick="CreateGroup">Crear grupo</button>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Invitar</span>
+                    <h2>Agregar miembros</h2>
+                </div>
+            </div>
+
+            <label>Grupo administrado</label>
+            <select class="field" @bind="Data.Invite.ID_Grupo">
+                @foreach (var group in Data.Groups.Where(g => g.IsOwner))
+                {
+                    <option value="@group.Id">@group.Name</option>
+                }
+            </select>
+
+            <label>Usuario invitado</label>
+            <select class="field" @bind="Data.Invite.ID_Usuario_Invitado">
+                @foreach (var user in Data.Users)
+                {
+                    <option value="@user.Id">@user.Name (@user.Code)</option>
+                }
+            </select>
+
+            <button class="btn-rayito primary full" @onclick="Invite">Enviar invitacion</button>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Mis grupos</span>
+                    <h2>Chats activos</h2>
+                </div>
+                <strong>@Data.Groups.Count/5</strong>
+            </div>
+
+            <div class="stack-list">
+                @foreach (var group in Data.Groups)
+                {
+                    <button class="group-button @(group.Id == SelectedGroupId ? "selected" : "")" @onclick="() => SelectGroup(group.Id)">
+                        <strong>@group.Name</strong>
+                        <span>@group.Members/8 miembros · @group.Messages mensajes · @(group.IsOwner ? "Admin" : "Miembro")</span>
+                    </button>
+                }
+            </div>
+        </article>
+
+        <article class="panel span-2 bodega-social-frame">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Chat</span>
+                    <h2>Mensajes del grupo</h2>
+                </div>
+            </div>
+
+            <div class="chat-box">
+                @foreach (var chat in Messages)
+                {
+                    <div class="chat-message">
+                        <strong>@chat.Sender</strong>
+                        <span>@chat.SentAt.ToString("dd/MM/yyyy HH:mm")</span>
+                        <p>@chat.Text</p>
+                    </div>
+                }
+            </div>
+
+            <div class="message-composer">
+                <input class="field" @bind="Data.Message.Contenido_Texto" placeholder="Escribe un mensaje" />
+                <button class="btn-rayito primary" @onclick="SendMessage">Enviar</button>
+            </div>
+        </article>
+
+        <article class="panel span-3">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Invitaciones</span>
+                    <h2>Pendientes y respuestas</h2>
+                </div>
+            </div>
+
+            <div class="responsive-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Grupo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var invitation in Data.Invitations)
+                        {
+                            <tr>
+                                <td>@invitation.GroupName</td>
+                                <td><span class="status-pill">@invitation.State</span></td>
+                                <td>
+                                    <button class="btn-rayito small" disabled="@(invitation.State != "Pendiente")" @onclick="() => ResolveInvitation(invitation.Id, true)">Aceptar</button>
+                                    <button class="btn-rayito small danger" disabled="@(invitation.State != "Pendiente")" @onclick="() => ResolveInvitation(invitation.Id, false)">Rechazar</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+}
+
+@code {
+    private SocialPageData? Data;
+    private List<MessageSummary> Messages = [];
+    private int? SelectedGroupId;
+    private string Message = string.Empty;
+    private bool MessageOk;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    private async Task Load(int? selectedGroup = null)
+    {
+        Data = await Rayito.GetSocialAsync();
+        SelectedGroupId = selectedGroup ?? Data.SelectedGroupId;
+        if (SelectedGroupId is not null)
+        {
+            Data.Message.ID_Grupo = SelectedGroupId.Value;
+            Messages = await Rayito.GetGroupMessagesAsync(SelectedGroupId.Value);
+        }
+        else
+        {
+            Messages = [];
+        }
+
+        Data.Invite.ID_Grupo = Data.Groups.FirstOrDefault(g => g.IsOwner)?.Id ?? 0;
+        Data.Invite.ID_Usuario_Invitado = Data.Users.FirstOrDefault()?.Id ?? 0;
+    }
+
+    private async Task CreateGroup()
+    {
+        if (Data is null)
+        {
+            return;
+        }
+
+        var result = await Rayito.CreateGroupAsync(Data.NewGroup);
+        await ShowAndReload(result);
+    }
+
+    private async Task Invite()
+    {
+        if (Data is null)
+        {
+            return;
+        }
+
+        var result = await Rayito.InviteToGroupAsync(Data.Invite);
+        await ShowAndReload(result, SelectedGroupId);
+    }
+
+    private async Task SelectGroup(int groupId)
+    {
+        await Load(groupId);
+    }
+
+    private async Task SendMessage()
+    {
+        if (Data is null || SelectedGroupId is null)
+        {
+            return;
+        }
+
+        Data.Message.ID_Grupo = SelectedGroupId.Value;
+        var result = await Rayito.SendMessageAsync(Data.Message);
+        await ShowAndReload(result, SelectedGroupId);
+    }
+
+    private async Task ResolveInvitation(int invitationId, bool accept)
+    {
+        var result = await Rayito.ResolveInvitationAsync(invitationId, accept);
+        await ShowAndReload(result, SelectedGroupId);
+    }
+
+    private async Task ShowAndReload(ActionResult result, int? selectedGroup = null)
+    {
+        Message = result.Message;
+        MessageOk = result.Success;
+        await Load(selectedGroup);
+    }
+}

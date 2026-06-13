@@ -1,0 +1,171 @@
+@page "/"
+@rendermode InteractiveServer
+@inject RayitoAppService Rayito
+
+<PageTitle>Rayito Set Collection</PageTitle>
+
+@if (Dashboard is null)
+{
+    <p class="loading-text">Cargando Rayito Set Collection...</p>
+}
+else
+{
+    <section class="hero-dashboard bodega-home-scene">
+        <div>
+            <span class="section-kicker">Inventario social</span>
+            <h1>Hola, @Dashboard.UserName. Tu coleccion, grupos y busquedas estan listos.</h1>
+            <p class="lead-text">Registra productos, organiza catalogos, encuentra colecciones por tags, da likes, administra grupos y revisa notificaciones.</p>
+        </div>
+
+        <div class="hero-actions">
+            <a class="btn-rayito primary" href="colecciones">Nueva coleccion</a>
+            <a class="btn-rayito" href="busqueda">Buscar tags</a>
+            <a class="btn-rayito" href="notificaciones">Ver alertas</a>
+            <a class="btn-rayito danger" href="/logout" onclick="window.rayitoAuth?.clearClientSession()">Cerrar sesion</a>
+        </div>
+        <img class="bodega-rayito" src="/Art/Img/RAYITO COMPLETO.png" alt="Rayito" />
+    </section>
+
+    <section class="bodega-portals">
+        <a class="bodega-portal" href="colecciones">
+            <img src="/Art/Img/LibroCerrado.png" alt="Colecciones" />
+            <strong>Colecciones</strong>
+            <span>@Dashboard.Collections/10 catalogos</span>
+        </a>
+        <a class="bodega-portal" href="busqueda">
+            <img src="/Art/Img/Mapa.png" alt="Busqueda" />
+            <strong>Busqueda</strong>
+            <span>Tags y usuarios</span>
+        </a>
+        <a class="bodega-portal" href="sociedad">
+            <img src="/Art/Img/buzon.png" alt="Social" />
+            <strong>Sociedad</strong>
+            <span>@Dashboard.Followers seguidores</span>
+        </a>
+        <a class="bodega-portal" href="perfil">
+            <img src="/Art/Img/calavera.png" alt="Perfil" />
+            <strong>Perfil</strong>
+            <span>@Dashboard.Products productos</span>
+        </a>
+        <a class="bodega-portal" href="notificaciones">
+            <img src="/Art/Img/Social/campana.png" alt="Notificaciones" />
+            <strong>Notificaciones</strong>
+            <span>@Dashboard.Notifications.Count alertas recientes</span>
+        </a>
+    </section>
+
+    <section class="metric-grid">
+        <article class="metric-card">
+            <span>Colecciones</span>
+            <strong>@Dashboard.Collections/10</strong>
+            <small>@(10 - Dashboard.Collections) espacios disponibles</small>
+        </article>
+        <article class="metric-card">
+            <span>Productos</span>
+            <strong>@Dashboard.Products</strong>
+            <small>maximo 20 por coleccion</small>
+        </article>
+        <article class="metric-card">
+            <span>Likes</span>
+            <strong>@Dashboard.Likes</strong>
+            <small>acumulados en catalogos</small>
+        </article>
+        <article class="metric-card">
+            <span>Seguidores</span>
+            <strong>@Dashboard.Followers</strong>
+            <small>personas siguiendo tu perfil</small>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel span-2">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Colecciones</span>
+                    <h2>Catalogos activos</h2>
+                </div>
+                <a href="colecciones">Administrar</a>
+            </div>
+
+            <div class="collection-list">
+                @foreach (var item in Dashboard.CollectionSummaries)
+                {
+                    <div class="collection-row">
+                        <div>
+                            <strong>@item.Name</strong>
+                            <span>@item.ProductCount productos · @item.Likes likes · @(string.IsNullOrWhiteSpace(item.Tags) ? "sin tags" : item.Tags)</span>
+                        </div>
+                        <div class="progress-track" aria-label="Capacidad de productos">
+                            <span style="width:@Math.Min(item.ProductCount * 5, 100)%"></span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Alertas</span>
+                    <h2>Notificaciones</h2>
+                </div>
+                <a href="notificaciones">Ver todas</a>
+            </div>
+
+            <div class="stack-list">
+                @foreach (var notice in Dashboard.Notifications)
+                {
+                    <div class="notice-item @(notice.IsRead ? "read" : "new")">
+                        <strong>@notice.Type</strong>
+                        <span>@notice.Message</span>
+                    </div>
+                }
+            </div>
+        </article>
+
+        <article class="panel span-3">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Inventario</span>
+                    <h2>Ultimos productos registrados</h2>
+                </div>
+                <a href="colecciones">Agregar producto</a>
+            </div>
+
+            <div class="responsive-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Coleccion</th>
+                            <th>Marca</th>
+                            <th>Estado</th>
+                            <th>Costo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Dashboard.ProductSummaries)
+                        {
+                            <tr>
+                                <td>@product.Name</td>
+                                <td>@product.CollectionName</td>
+                                <td>@product.Brand</td>
+                                <td><span class="status-pill">@product.State</span></td>
+                                <td>@(product.Cost?.ToString("C") ?? "Sin costo")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+}
+
+@code {
+    private RayitoDashboard? Dashboard;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Dashboard = await Rayito.GetDashboardAsync();
+    }
+}

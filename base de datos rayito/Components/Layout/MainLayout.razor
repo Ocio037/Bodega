@@ -1,0 +1,63 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject RayitoAppService Rayito
+
+<div class="app-shell @(Rayito.IsAuthenticated ? "authenticated" : "auth-only")">
+    <aside class="sidebar">
+        @if (Rayito.IsAuthenticated)
+        {
+            <NavMenu />
+        }
+        else
+        {
+            <AuthNavMenu />
+        }
+    </aside>
+
+    <main class="workspace">
+        <header class="topbar @(Rayito.IsAuthenticated ? string.Empty : "auth-topbar")">
+            <div>
+                <span class="eyebrow">@(Rayito.IsAuthenticated ? "Panel de control" : "Acceso")</span>
+                <strong>Rayito Set Collection</strong>
+            </div>
+
+            @if (Rayito.IsAuthenticated)
+            {
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <span>BU</span>
+                        <input aria-label="Buscar" placeholder="Buscar colecciones, usuarios o tags" />
+                    </div>
+                    <a class="profile-chip" href="perfil">RS</a>
+                </div>
+            }
+        </header>
+
+        <article class="content">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Ocurrio un error inesperado.
+    <a href="." class="reload">Recargar</a>
+    <span class="dismiss">x</span>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Rayito.AuthenticationStateChanged += OnAuthenticationStateChanged;
+    }
+
+    private void OnAuthenticationStateChanged()
+    {
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Rayito.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+    }
+}

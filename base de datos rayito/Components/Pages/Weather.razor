@@ -1,0 +1,13 @@
+@page "/weather"
+@inject NavigationManager Navigation
+
+<PageTitle>Rayito</PageTitle>
+
+<p class="loading-text">Redirigiendo al panel de Rayito...</p>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

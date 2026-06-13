@@ -1,0 +1,158 @@
+wwwroot\app.css
+wwwroot\Art\Img\AtardecerBG.png
+wwwroot\Art\Img\bibliotecaBG.png
+wwwroot\Art\Img\Busqueda.png
+wwwroot\Art\Img\BusquedaBG.gif
+wwwroot\Art\Img\buzon.png
+wwwroot\Art\Img\calavera.png
+wwwroot\Art\Img\cara de rayito.png
+wwwroot\Art\Img\Casa.png
+wwwroot\Art\Img\Col\Detalles\CERDITO.png
+wwwroot\Art\Img\Col\Detalles\CUBO DE MARIO.png
+wwwroot\Art\Img\Col\Detalles\escudo.png
+wwwroot\Art\Img\Col\Detalles\LIBRO VACIO.png
+wwwroot\Art\Img\Col\Detalles\medalla.png
+wwwroot\Art\Img\Col\Detalles\MESA.png
+wwwroot\Art\Img\Col\Img1.png
+wwwroot\Art\Img\Col\Img2.png
+wwwroot\Art\Img\Col\Img3.png
+wwwroot\Art\Img\Default.png
+wwwroot\Art\Img\Fogata.png
+wwwroot\Art\Img\HomeBG.png
+wwwroot\Art\Img\icono de mapa abierto.png
+wwwroot\Art\Img\InterfazVacioProducto.png
+wwwroot\Art\Img\InterfazVacioProductoSimbolo.png
+wwwroot\Art\Img\libro abierto_0.png
+wwwroot\Art\Img\LibroAbierto.png
+wwwroot\Art\Img\LibroCerrado.png
+wwwroot\Art\Img\ListonRojo.png
+wwwroot\Art\Img\Mapa.png
+wwwroot\Art\Img\MusicaIcono.png
+wwwroot\Art\Img\Perfil\cofre.png
+wwwroot\Art\Img\Perfil\corazon.png
+wwwroot\Art\Img\Perfil\frisk.png
+wwwroot\Art\Img\Perfil\libreta.png
+wwwroot\Art\Img\Perfil\libros amontonados.png
+wwwroot\Art\Img\Perfil\mapa azul.png
+wwwroot\Art\Img\Perfil\mapa.png
+wwwroot\Art\Img\Perfil\mochila.png
+wwwroot\Art\Img\Perfil\novio de frisk.png
+wwwroot\Art\Img\Perfil\paisaje.png
+wwwroot\Art\Img\Perfil\tabla de madera.png
+wwwroot\Art\Img\PlumaYmapa.png
+wwwroot\Art\Img\ProductosBG.png
+wwwroot\Art\Img\puerta_Cerrada_0.png
+wwwroot\Art\Img\RAYITO COMPLETO.png
+wwwroot\Art\Img\RAYITO OJOS CERRADOS.png
+wwwroot\Art\Img\Social\biblioteca0.png
+wwwroot\Art\Img\Social\campana.png
+wwwroot\Art\Img\Social\ChatIcon.png
+wwwroot\Art\Img\Social\fondo1.png
+wwwroot\Art\Img\Social\link.png
+wwwroot\Art\Img\Social\MainFrame.png
+wwwroot\Art\Img\Social\Manadaseguidoresrter.png
+wwwroot\Art\Img\Social\Mandar.png
+wwwroot\Art\Img\Social\Pes0.png
+wwwroot\Art\Img\Social\seguidos.png
+wwwroot\Art\Img\tablademadera.png
+wwwroot\Art\Movie\OhTengoSuerte_1080.mp4
+wwwroot\Art\Snd\BGM\BossDummy.wav
+wwwroot\Art\Snd\SE\cursor.wav
+wwwroot\favicon.png
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+Components\Layout\ReconnectModal.razor.js
+C:\Users\murie\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.6\build\..\_framework\blazor.web.js
+C:\Users\murie\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.6\build\..\_framework\blazor.server.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\app.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\Components\Layout\ReconnectModal.razor.js
+C:\Users\murie\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.6\_framework\blazor.web.js
+C:\Users\murie\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.6\_framework\blazor.server.js
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\Art\Snd\BGM\BossDummy.wav
+C:\Users\murie\source\repos\base de datos rayito\base de datos rayito\wwwroot\Art\Snd\SE\cursor.wav

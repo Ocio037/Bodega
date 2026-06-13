@@ -1,0 +1,67 @@
+@page "/notificaciones"
+@rendermode InteractiveServer
+@inject RayitoAppService Rayito
+
+<PageTitle>Notificaciones - Rayito</PageTitle>
+
+<section class="page-heading bodega-notification-band">
+    <span class="section-kicker">Notificaciones</span>
+    <h1>Likes, mensajes, invitaciones y seguidores</h1>
+    <p>El sistema registra avisos cuando recibes interacciones importantes.</p>
+    <img src="/Art/Img/Social/campana.png" alt="Campana" />
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Message))
+{
+    <div class="message @(MessageOk ? "ok" : "bad")">@Message</div>
+}
+
+@if (Data is null)
+{
+    <p class="loading-text">Cargando notificaciones...</p>
+}
+else
+{
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <span class="section-kicker">Bandeja</span>
+                <h2>@Data.Notifications.Count avisos</h2>
+            </div>
+        </div>
+
+        <div class="notification-feed">
+            @foreach (var notification in Data.Notifications)
+            {
+                <div class="notification-card @(notification.IsRead ? "read" : "new")">
+                    <div>
+                        <strong>@notification.Type</strong>
+                        <p>@notification.Message</p>
+                    </div>
+                    <button class="btn-rayito small" disabled="@notification.IsRead" @onclick="() => MarkRead(notification.Id)">
+                        @(notification.IsRead ? "Leida" : "Marcar leida")
+                    </button>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@code {
+    private NotificationsPageData? Data;
+    private string Message = string.Empty;
+    private bool MessageOk;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Data = await Rayito.GetNotificationsAsync();
+    }
+
+    private async Task MarkRead(int id)
+    {
+        var result = await Rayito.MarkNotificationReadAsync(id);
+        Message = result.Message;
+        MessageOk = result.Success;
+        Data = await Rayito.GetNotificationsAsync();
+    }
+}

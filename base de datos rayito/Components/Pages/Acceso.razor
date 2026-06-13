@@ -1,0 +1,176 @@
+@page "/acceso"
+@rendermode InteractiveServer
+@inject RayitoAppService Rayito
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<PageTitle>Acceso - Rayito</PageTitle>
+
+<section class="page-heading">
+    <span class="section-kicker">Acceso y registro</span>
+    <h1>Gestiona tu cuenta de coleccionista</h1>
+    <p>Registra nuevos usuarios, inicia sesion y usa el perfil activo para todas las funciones de la pagina.</p>
+</section>
+
+<section class="bodega-access-shell">
+    <div class="bodega-access-hero">
+        <img src="/Art/Img/cara de rayito.png" alt="Rayito" />
+        <strong>Rayito Set<br />Collection</strong>
+    </div>
+</section>
+
+@if (Data is null)
+{
+    <p class="loading-text">Preparando acceso...</p>
+}
+else
+{
+    <div class="status-banner">
+        <strong>Sesion actual:</strong>
+        <span>@(Data.CurrentUser is null ? "Sin usuario activo" : $"{Data.CurrentUser.Name} ({Data.CurrentUser.Code})")</span>
+        @if (Data.CurrentUser is not null)
+        {
+            <button class="btn-rayito small" @onclick="Logout">Cerrar sesion</button>
+        }
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Message))
+    {
+        <div class="message @(MessageOk ? "ok" : "bad")">@Message</div>
+    }
+
+    <section class="form-grid">
+        <article class="panel" id="inicio-sesion">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Miembros</span>
+                    <h2>Iniciar sesion</h2>
+                </div>
+            </div>
+
+            <label>Correo, codigo o nombre</label>
+            <input class="field" @bind="LoginAccess" placeholder="RAYITO01" />
+
+            <label>Contrasena</label>
+            <input class="field" type="password" @bind="LoginPassword" placeholder="1234" />
+
+            <button class="btn-rayito primary full" @onclick="Login">Entrar</button>
+
+            <div class="quick-users">
+                @foreach (var user in Data.Users)
+                {
+                    <button class="quick-user" @onclick="() => QuickLogin(user.Code)">
+                        <span>@GetInitials(user.Name)</span>
+                        <strong>@user.Name</strong>
+                        <small>@user.Code</small>
+                    </button>
+                }
+            </div>
+        </article>
+
+        <article class="panel" id="registro">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Nuevo perfil</span>
+                    <h2>Crear cuenta</h2>
+                </div>
+            </div>
+
+            <label>Codigo de usuario</label>
+            <input class="field" @bind="Register.Codigo_Usuario" placeholder="Ej. CHIWIS23" />
+
+            <label>Nombre</label>
+            <input class="field" @bind="Register.Nombre" placeholder="Tu nombre publico" />
+
+            <label>Correo</label>
+            <input class="field" type="email" @bind="Register.Correo" placeholder="correo@ejemplo.com" />
+
+            <div class="two-col">
+                <div>
+                    <label>Fecha de nacimiento</label>
+                    <input class="field" type="date" @bind="Register.Fecha_Nacimiento" />
+                </div>
+                <div>
+                    <label>Anios coleccionista</label>
+                    <input class="field" type="number" min="0" @bind="Register.Anios_Coleccionista" />
+                </div>
+            </div>
+
+            <label>Foto de perfil</label>
+            <input class="field" @bind="Register.Foto_Perfil" placeholder="URL o nombre de archivo" />
+
+            <label>Descripcion</label>
+            <textarea class="field" maxlength="500" @bind="Register.Descripcion_Perfil" placeholder="Cuenta algo de tu coleccion"></textarea>
+
+            <label>Contrasena</label>
+            <input class="field" type="password" @bind="Register.Contrasenia" />
+
+            <button class="btn-rayito primary full" @onclick="CreateAccount">Crear cuenta</button>
+        </article>
+    </section>
+}
+
+@code {
+    private AccessPageData? Data;
+    private RegisterInput Register = new();
+    private string LoginAccess = "RAYITO01";
+    private string LoginPassword = "1234";
+    private string Message = string.Empty;
+    private bool MessageOk;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Data = await Rayito.GetAccessPageDataAsync();
+    }
+
+    private async Task Login()
+    {
+        var result = await Rayito.LoginAsync(LoginAccess, LoginPassword);
+        Message = result.Message;
+        MessageOk = result.Success;
+        if (result.Success)
+        {
+            Navigation.NavigateTo("/", forceLoad: true);
+            return;
+        }
+
+        Data = await Rayito.GetAccessPageDataAsync();
+    }
+
+    private async Task QuickLogin(string code)
+    {
+        LoginAccess = code;
+        LoginPassword = "1234";
+        await Login();
+    }
+
+    private async Task CreateAccount()
+    {
+        var result = await Rayito.RegisterAsync(Register);
+        Message = result.Message;
+        MessageOk = result.Success;
+        if (result.Success)
+        {
+            Register = new RegisterInput();
+            Navigation.NavigateTo("/", forceLoad: true);
+            return;
+        }
+
+        Data = await Rayito.GetAccessPageDataAsync();
+    }
+
+    private async Task Logout()
+    {
+        Rayito.Logout();
+        await JS.InvokeVoidAsync("rayitoAuth.clearClientSession");
+        Message = "Sesion cerrada.";
+        MessageOk = true;
+        Data = await Rayito.GetAccessPageDataAsync();
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return string.Concat(parts.Take(2).Select(part => part[0])).ToUpperInvariant();
+    }
+}

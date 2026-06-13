@@ -1,0 +1,132 @@
+.brand-panel[b-7380ar91lp] {
+    padding: 1.1rem 1rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand[b-7380ar91lp] {
+    align-items: center;
+    color: #f8fafc;
+    display: flex;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.brand:hover[b-7380ar91lp] {
+    color: #ffffff;
+}
+
+.brand-mark[b-7380ar91lp] {
+    align-items: center;
+    background: #28c7b7;
+    border-radius: 8px;
+    color: #06202a;
+    display: inline-flex;
+    font-weight: 800;
+    height: 2.4rem;
+    justify-content: center;
+    width: 2.4rem;
+}
+
+.brand strong[b-7380ar91lp],
+.brand small[b-7380ar91lp] {
+    display: block;
+    line-height: 1.1;
+}
+
+.brand small[b-7380ar91lp] {
+    color: #a7f3d0;
+    font-size: 0.78rem;
+    margin-top: 0.2rem;
+}
+
+.navbar-toggler[b-7380ar91lp] {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    height: 2.5rem;
+    position: absolute;
+    right: 1rem;
+    top: 0.9rem;
+    width: 3rem;
+}
+
+.navbar-toggler[b-7380ar91lp]::before {
+    color: white;
+    content: "☰";
+    display: block;
+    font-size: 1.25rem;
+    line-height: 2.3rem;
+    text-align: center;
+}
+
+.navbar-toggler:checked[b-7380ar91lp] {
+    background: #28c7b7;
+}
+
+.nav-scrollable[b-7380ar91lp] {
+    display: none;
+    padding: 0.8rem 0.75rem 1rem;
+}
+
+.navbar-toggler:checked ~ .nav-scrollable[b-7380ar91lp] {
+    display: block;
+}
+
+.nav[b-7380ar91lp] {
+    gap: 0.35rem;
+}
+
+.nav-link[b-7380ar91lp] {
+    align-items: center;
+    border-radius: 8px;
+    color: #dbeafe;
+    display: flex;
+    font-weight: 650;
+    gap: 0.8rem;
+    min-height: 2.8rem;
+    padding: 0.7rem 0.8rem;
+    text-decoration: none;
+}
+
+.nav-link:hover[b-7380ar91lp] {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.nav-link.active[b-7380ar91lp] {
+    background: #ffffff;
+    color: #0f2742;
+}
+
+.nav-icon[b-7380ar91lp] {
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 7px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 1rem;
+    height: 1.85rem;
+    justify-content: center;
+    width: 1.85rem;
+}
+
+.nav-link.active .nav-icon[b-7380ar91lp] {
+    background: #e8f7f4;
+    border-color: #b7e9e0;
+    color: #0f766e;
+}
+
+@media (min-width: 760px) {
+    .navbar-toggler[b-7380ar91lp] {
+        display: none;
+    }
+
+    .nav-scrollable[b-7380ar91lp] {
+        display: block;
+        height: calc(100vh - 4.8rem);
+        overflow-y: auto;
+    }
+}

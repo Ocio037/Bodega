@@ -1,0 +1,309 @@
+@page "/colecciones"
+@rendermode InteractiveServer
+@inject RayitoAppService Rayito
+
+<PageTitle>Colecciones - Rayito</PageTitle>
+
+<section class="page-heading bodega-library-band">
+    <div class="bodega-ribbon">
+        <h1>COLECCIONES</h1>
+    </div>
+    <span class="section-kicker">Gestion de colecciones</span>
+    <h2>Catalogos, productos, musica y tags</h2>
+    <p>Crea hasta 10 colecciones y registra hasta 20 productos por coleccion con marca, origen, tipo, edicion, estado, piezas y dificultad.</p>
+</section>
+
+@if (Data is null)
+{
+    <p class="loading-text">Cargando colecciones...</p>
+}
+else
+{
+    <section class="bodega-collection-shelf">
+        @foreach (var collection in Data.Collections)
+        {
+            <button class="bodega-book-card" @onclick="() => SelectCollection(collection.Id)">
+                <img src="/Art/Img/LibroCerrado.png" alt="Libro de coleccion" />
+                <strong>@collection.Name</strong>
+                <span>@collection.ProductCount/20 productos</span>
+                <small>@(string.IsNullOrWhiteSpace(collection.Tags) ? "sin tags" : collection.Tags)</small>
+            </button>
+        }
+        @if (Data.Collections.Count < 10)
+        {
+            <div class="bodega-book-card">
+                <img src="/Art/Img/LibroAbierto.png" alt="Nueva coleccion" />
+                <strong>Nueva coleccion</strong>
+                <span>Usa el formulario</span>
+            </div>
+        }
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(Message))
+    {
+        <div class="message @(MessageOk ? "ok" : "bad")">@Message</div>
+    }
+
+    <section class="form-grid">
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Nuevo catalogo</span>
+                    <h2>Crear coleccion</h2>
+                </div>
+                <strong>@Data.Collections.Count/10</strong>
+            </div>
+
+            <label>Nombre de coleccion</label>
+            <input class="field" maxlength="100" @bind="Data.NewCollection.Nombre_Coleccion" placeholder="Ej. Figuras de anime" />
+
+            <label>Musica de fondo</label>
+            <input class="field" @bind="Data.NewCollection.Musica_Fondo_URL" placeholder="URL o nombre del archivo de audio" />
+
+            <label>Tags separados por coma</label>
+            <input class="field" @bind="Data.NewCollection.Tags" placeholder="figuras, anime, vintage" />
+
+            <button class="btn-rayito primary full" @onclick="CreateCollection">Guardar coleccion</button>
+        </article>
+
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Producto</span>
+                    <h2>Registrar objeto</h2>
+                </div>
+                <strong>@Data.Products.Count/20</strong>
+            </div>
+
+            <label>Coleccion</label>
+            <select class="field" value="@SelectedCollectionId" @onchange="ChangeCollection">
+                @foreach (var collection in Data.Collections)
+                {
+                    <option value="@collection.Id">@collection.Name</option>
+                }
+            </select>
+
+            <label>Nombre del producto</label>
+            <input class="field" maxlength="150" @bind="Data.NewProduct.Nombre_Producto" placeholder="Nombre del articulo" />
+
+            <div class="two-col">
+                <div>
+                    <label>Anio</label>
+                    <input class="field" type="number" @bind="Data.NewProduct.Anio" />
+                </div>
+                <div>
+                    <label>Costo</label>
+                    <input class="field" type="number" step="0.01" @bind="Data.NewProduct.Costo" />
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <label>Marca</label>
+                    <select class="field" @bind="Data.NewProduct.ID_Marca">@CatalogOptions(Data.Catalogs.Marcas)</select>
+                </div>
+                <div>
+                    <label>Origen</label>
+                    <select class="field" @bind="Data.NewProduct.ID_Origen">@CatalogOptions(Data.Catalogs.Origenes)</select>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <label>Tipo</label>
+                    <select class="field" @bind="Data.NewProduct.ID_Tipo">@CatalogOptions(Data.Catalogs.Tipos)</select>
+                </div>
+                <div>
+                    <label>Edicion</label>
+                    <select class="field" @bind="Data.NewProduct.ID_Edicion">@CatalogOptions(Data.Catalogs.Ediciones)</select>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <label>Estado</label>
+                    <select class="field" @bind="Data.NewProduct.ID_Estado">@CatalogOptions(Data.Catalogs.Estados)</select>
+                </div>
+                <div>
+                    <label>Numero de piezas</label>
+                    <select class="field" @bind="Data.NewProduct.ID_Num_Piezas">@CatalogOptions(Data.Catalogs.NumPiezas)</select>
+                </div>
+            </div>
+
+            <label>Dificultad</label>
+            <select class="field" @bind="Data.NewProduct.ID_Dificultad">@CatalogOptions(Data.Catalogs.Dificultades)</select>
+
+            <label>Imagen del producto</label>
+            <input class="field" @bind="Data.NewProduct.Imagen_Producto" placeholder="URL o nombre de archivo" />
+
+            <label>Descripcion</label>
+            <textarea class="field" maxlength="500" @bind="Data.NewProduct.Descripcion" placeholder="Detalles del coleccionable"></textarea>
+
+            <button class="btn-rayito primary full" @onclick="AddProduct">Guardar producto</button>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Mis catalogos</span>
+                    <h2>Colecciones</h2>
+                </div>
+            </div>
+
+            <div class="stack-list">
+                @foreach (var collection in Data.Collections)
+                {
+                    <div class="collection-row selectable @(collection.Id == SelectedCollectionId ? "selected" : "")">
+                        <button class="link-button" @onclick="() => SelectCollection(collection.Id)">
+                            <strong>@collection.Name</strong>
+                            <span>@collection.ProductCount productos · @collection.Likes likes · @(string.IsNullOrWhiteSpace(collection.Tags) ? "sin tags" : collection.Tags)</span>
+                        </button>
+                        <button class="icon-button danger" title="Eliminar coleccion" @onclick="() => DeleteCollection(collection.Id)">×</button>
+                    </div>
+                }
+            </div>
+        </article>
+
+        <article class="panel span-2">
+            <div class="panel-header">
+                <div>
+                    <span class="section-kicker">Inventario</span>
+                    <h2>Productos de la coleccion seleccionada</h2>
+                </div>
+            </div>
+
+            <div class="responsive-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Coleccion</th>
+                            <th>Marca</th>
+                            <th>Estado</th>
+                            <th>Costo</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Data.Products)
+                        {
+                            <tr>
+                                <td>@product.Name</td>
+                                <td>@product.CollectionName</td>
+                                <td>@product.Brand</td>
+                                <td><span class="status-pill">@product.State</span></td>
+                                <td>@(product.Cost?.ToString("C") ?? "Sin costo")</td>
+                                <td><button class="icon-button danger" title="Eliminar producto" @onclick="() => DeleteProduct(product.Id)">×</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+}
+
+@code {
+    private CollectionsPageData? Data;
+    private int? SelectedCollectionId;
+    private string Message = string.Empty;
+    private bool MessageOk;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    private async Task Load(int? selected = null)
+    {
+        Data = await Rayito.GetCollectionsAsync(selected);
+        SelectedCollectionId = Data.SelectedCollectionId;
+        PrepareProductDefaults();
+    }
+
+    private void PrepareProductDefaults()
+    {
+        if (Data is null)
+        {
+            return;
+        }
+
+        Data.NewProduct.ID_Coleccion = SelectedCollectionId ?? 0;
+        Data.NewProduct.ID_Marca = Data.Catalogs.Marcas.FirstOrDefault()?.Id ?? 0;
+        Data.NewProduct.ID_Origen = Data.Catalogs.Origenes.FirstOrDefault()?.Id ?? 0;
+        Data.NewProduct.ID_Tipo = Data.Catalogs.Tipos.FirstOrDefault()?.Id ?? 0;
+        Data.NewProduct.ID_Edicion = Data.Catalogs.Ediciones.FirstOrDefault()?.Id ?? 0;
+        Data.NewProduct.ID_Estado = Data.Catalogs.Estados.FirstOrDefault()?.Id ?? 0;
+        Data.NewProduct.ID_Num_Piezas = Data.Catalogs.NumPiezas.FirstOrDefault()?.Id ?? 0;
+        Data.NewProduct.ID_Dificultad = Data.Catalogs.Dificultades.FirstOrDefault()?.Id ?? 0;
+    }
+
+    private async Task CreateCollection()
+    {
+        if (Data is null)
+        {
+            return;
+        }
+
+        var result = await Rayito.CreateCollectionAsync(Data.NewCollection);
+        await ShowAndReload(result);
+    }
+
+    private async Task AddProduct()
+    {
+        if (Data is null)
+        {
+            return;
+        }
+
+        Data.NewProduct.ID_Coleccion = SelectedCollectionId ?? 0;
+        var result = await Rayito.AddProductAsync(Data.NewProduct);
+        await ShowAndReload(result, SelectedCollectionId);
+    }
+
+    private async Task DeleteCollection(int id)
+    {
+        var result = await Rayito.DeleteCollectionAsync(id);
+        await ShowAndReload(result);
+    }
+
+    private async Task DeleteProduct(int id)
+    {
+        var result = await Rayito.DeleteProductAsync(id);
+        await ShowAndReload(result, SelectedCollectionId);
+    }
+
+    private async Task SelectCollection(int id)
+    {
+        await Load(id);
+    }
+
+    private async Task ChangeCollection(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var id))
+        {
+            await Load(id);
+        }
+    }
+
+    private async Task ShowAndReload(ActionResult result, int? selected = null)
+    {
+        Message = result.Message;
+        MessageOk = result.Success;
+        await Load(selected);
+    }
+
+    private static RenderFragment CatalogOptions(List<CatalogItem> items) => builder =>
+    {
+        var sequence = 0;
+        foreach (var item in items)
+        {
+            builder.OpenElement(sequence++, "option");
+            builder.AddAttribute(sequence++, "value", item.Id);
+            builder.AddContent(sequence++, item.Name);
+            builder.CloseElement();
+        }
+    };
+}

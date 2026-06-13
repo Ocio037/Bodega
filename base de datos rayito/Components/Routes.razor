@@ -1,0 +1,26 @@
+@inject RayitoAppService Rayito
+
+<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+        @if (IsPublicPage(routeData.PageType) || Rayito.IsAuthenticated)
+        {
+            <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+            <FocusOnNavigate RouteData="routeData" Selector="h1" />
+        }
+        else
+        {
+            <LayoutView Layout="typeof(Layout.MainLayout)">
+                <RedirectToAccess />
+            </LayoutView>
+        }
+    </Found>
+</Router>
+
+@code {
+    private static bool IsPublicPage(Type pageType)
+    {
+        return pageType == typeof(Pages.Acceso)
+            || pageType == typeof(Pages.NotFound)
+            || pageType == typeof(Pages.Error);
+    }
+}

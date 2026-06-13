@@ -1,0 +1,13 @@
+@page "/counter"
+@inject NavigationManager Navigation
+
+<PageTitle>Rayito</PageTitle>
+
+<p class="loading-text">Redirigiendo al acceso de Rayito...</p>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Navigation.NavigateTo("/acceso");
+    }
+}
